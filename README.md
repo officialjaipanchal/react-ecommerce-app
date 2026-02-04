@@ -1,16 +1,69 @@
-# React + Vite
+# ShopSwift — React E-commerce App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Redux e-commerce application built with Vite and Material UI. It supports user authentication, product browsing with category filters and pagination, cart management, and checkout.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- JWT-based login via DummyJSON API
+- Product listing with category filter and pagination
+- Redux Toolkit store for auth, products, and cart
+- Add to cart with live cart count in the navbar
+- Checkout view with totals, quantity edits, and order confirmation
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React (Vite)
+- Redux Toolkit + React Redux
+- React Router
+- Material UI
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+- Node.js 20.19+ or 22.12+ recommended
+
+### Install & Run
+
+```bash
+npm install
+npm run dev
+```
+
+Open the app at `http://localhost:5173`.
+
+## Login Credentials
+
+Use DummyJSON demo credentials:
+
+- Username: `emilys`
+- Password: `emilyspass`
+
+More users: https://dummyjson.com/users
+
+## API References
+
+- Auth: https://dummyjson.com/docs/auth
+- Products: https://dummyjson.com/docs/products
+
+## Scripts
+
+- `npm run dev` — start development server
+- `npm run build` — build for production
+- `npm run preview` — preview the production build
+
+## Project Structure
+
+```
+src/
+  app/           # Redux store
+  components/    # Shared UI components
+  features/      # Redux slices (auth, products, cart)
+  pages/         # Route-level pages
+  routes/        # Route guards
+```
+
+## Notes
+
+- Authentication state persists in `localStorage`.
+- Cart state resets on page refresh (can be extended to persist).
